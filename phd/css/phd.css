@@ -12,6 +12,16 @@
   --phd-ink: #0b1230;
   --phd-muted: #475569;
   --phd-sky: #eef6fd;
+  /* hero: one accent colour + one type scale */
+  --phd-accent: #103ac4;
+  --phd-accent-tint: rgba(16, 58, 196, 0.08);
+  --phd-fs-pill: 0.76rem;
+  --phd-fs-head: clamp(1.7rem, 3.2vw, 2.7rem);
+  --phd-fs-lead: clamp(1rem, 1.5vw, 1.2rem);
+  --phd-fs-body: clamp(0.95rem, 1.2vw, 1.05rem);
+  /* soft light mist behind text that sits on the picture */
+  --phd-mist: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(238, 246, 253, 0.9) 0%, rgba(238, 246, 253, 0.7) 45%, transparent 78%);
+  --phd-mist-phone: linear-gradient(180deg, rgba(238, 246, 253, 0.25) 0%, rgba(238, 246, 253, 0.82) 22%, rgba(238, 246, 253, 0.82) 78%, rgba(238, 246, 253, 0.25) 100%);
   font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
   color: var(--phd-ink);
   overflow-x: clip;
@@ -30,6 +40,13 @@
   margin: 0;
   /* the site stylesheet capitalises every heading; keep the copy as written */
   text-transform: none;
+}
+
+/* hero headings use the page font, not the site-wide heading font */
+.phd-hero h1,
+.phd-hero h2,
+.phd-hero h3 {
+  font-family: inherit;
 }
 
 /* ---------------------------------------------------------------
@@ -78,7 +95,7 @@
 }
 
 .phd-node--a { fill: var(--phd-blue); }
-.phd-node--b { fill: var(--phd-teal); }
+.phd-node--b { fill: var(--phd-accent); }
 
 /* Scenes stack on the stage; only the active one is shown */
 .phd-scene {
@@ -105,51 +122,32 @@
 .phd-scene--intro {
   max-width: 1240px;
   margin: 0 auto;
+  align-items: center;
+  text-align: center;
 }
 
-.phd-kicker {
-  display: inline-flex;
-  align-self: flex-start;
-  align-items: center;
-  gap: 9px;
-  padding: 7px 16px 7px 12px;
+/* standard pill (also used by the caption kickers and the final badge) */
+.phd-kicker,
+.phd-cap-kicker,
+.phd-badge {
+  display: inline-block;
+  padding: 7px 18px;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: var(--phd-fs-pill);
   font-weight: 700;
-  letter-spacing: 0.1em;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--phd-blue);
-  background: #ffffff;
+  color: #0369a1;
+  background: rgba(255, 255, 255, 0.9);
   border: 1px solid #dbe7f2;
 }
 
-.phd-kicker-dot {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #10b981;
-}
-
-.phd-kicker-dot::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 2px solid rgba(16, 185, 129, 0.45);
-  animation: phdPulse 1.8s ease-out infinite;
-}
-
-@keyframes phdPulse {
-  0% { transform: scale(0.6); opacity: 1; }
-  100% { transform: scale(1.8); opacity: 0; }
-}
-
 .phd .phd-intro-title {
-  margin-top: 22px;
-  font-size: clamp(2.6rem, 6.4vw, 5.6rem);
-  font-weight: 800;
-  line-height: 1.04;
+  margin-top: 14px;
+  font-size: var(--phd-fs-head);
+  font-weight: 700;
+  line-height: 1.1;
   letter-spacing: -0.035em;
   color: var(--phd-ink);
 }
@@ -162,11 +160,13 @@
   transition-delay: calc(0.15s + var(--i) * 0.12s);
 }
 
+/* accent line: the key words, on their own line */
 .phd-line:nth-child(2) {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-weight: 700;
-  color: var(--phd-teal);
+  font-size: min(1.45em, 9vw);
+  font-weight: 800;
+  line-height: 1.05;
+  white-space: nowrap;
+  color: var(--phd-accent);
 }
 
 .phd-scene--intro.is-active .phd-line {
@@ -175,11 +175,13 @@
 }
 
 .phd .phd-intro-sub {
-  max-width: 520px;
-  margin-top: 22px;
-  font-size: clamp(1rem, 1.4vw, 1.15rem);
-  line-height: 1.7;
-  color: var(--phd-muted);
+  max-width: 560px;
+  margin-top: 12px;
+  font-size: var(--phd-fs-body);
+  font-weight: 500;
+  line-height: 1.55;
+  color: #1e293b;
+  text-wrap: balance;
 }
 
 .phd-scroll-hint {
@@ -226,10 +228,26 @@
   text-align: center;
 }
 
+/* light mist behind the intro and route copy (full width, no box) */
+.phd-scene--intro::before,
+.phd-scene--route::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+  background: var(--phd-mist);
+}
+
 .phd .phd-route-title {
-  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-size: var(--phd-fs-head);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
   color: var(--phd-ink);
 }
 
@@ -250,7 +268,7 @@
 .phd-route::after {
   content: "";
   position: absolute;
-  top: 36px;
+  top: 27px; /* centre of the 56px icons */
   left: 16.66%;
   height: 3px;
   border-radius: 3px;
@@ -263,7 +281,7 @@
 
 .phd-route::after {
   width: calc(66.66% * var(--rp));
-  background: var(--phd-teal);
+  background: var(--phd-accent);
 }
 
 .phd-hero .phd-route {
@@ -288,52 +306,53 @@
   z-index: 1;
   display: grid;
   place-items: center;
-  width: 74px;
-  height: 74px;
+  width: 56px;
+  height: 56px;
   margin: 0 auto;
-  border-radius: 22px;
-  color: var(--phd-blue);
-  background: #ffffff;
-  border: 1px solid #dbe7f2;
-  box-shadow: 0 16px 32px -20px rgba(11, 59, 96, 0.4);
-  transition: color 0.4s ease, background 0.4s ease, border-color 0.4s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border-radius: 12px;
+  color: var(--phd-accent);
+  /* the accent tint, made opaque so the progress line does not show through */
+  background: #ecf0fa;
+  transition: color 0.4s ease, background 0.4s ease;
 }
 
 .phd-route-ico svg {
-  width: 30px;
-  height: 30px;
+  width: 24px;
+  height: 24px;
 }
 
 .phd-route-step.is-on .phd-route-ico {
   color: #ffffff;
-  background: var(--phd-navy);
-  border-color: var(--phd-navy);
-  transform: scale(1.05);
+  background: var(--phd-accent);
 }
 
 .phd-route-no {
   display: block;
-  margin-top: 18px;
-  font-size: 0.72rem;
+  margin-top: 16px;
+  font-size: var(--phd-fs-pill);
   font-weight: 700;
-  letter-spacing: 0.16em;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--phd-teal);
+  color: var(--phd-accent);
 }
 
 .phd .phd-route-step h3 {
-  margin-top: 6px;
-  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
-  font-weight: 800;
+  margin-top: 4px;
+  font-size: var(--phd-fs-lead);
+  font-weight: 700;
+  line-height: 1.3;
   color: var(--phd-ink);
 }
 
 .phd .phd-route-step p {
-  max-width: 280px;
-  margin: 8px auto 0;
-  font-size: 0.98rem;
-  line-height: 1.6;
-  color: var(--phd-muted);
+  max-width: 300px;
+  margin: 6px auto 0;
+  font-size: var(--phd-fs-body);
+  font-weight: 500;
+  line-height: 1.55;
+  color: #1e293b;
+  text-wrap: balance;
 }
 
 /* ---------- Scene 3: final hero ---------- */
@@ -355,75 +374,54 @@
   z-index: -1;
   left: 50%;
   top: 50%;
-  width: 140%;
+  width: 100vw;
   height: 150%;
   transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.5) 45%, transparent 70%);
+  background: var(--phd-mist);
   pointer-events: none;
 }
 
-.phd-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 16px 7px 12px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--phd-ink);
-  background: #ffffff;
-  border: 1px solid #dbe7f2;
-  box-shadow: 0 8px 20px -12px rgba(11, 59, 96, 0.35);
-}
-
-.phd-badge svg {
-  width: 16px;
-  height: 16px;
-  color: #f59e0b;
-}
-
+/* the page h1: both lines at accent-line size, so it outranks the caption headlines */
 .phd .phd-title {
-  margin-top: 20px;
-  line-height: 1.02;
+  margin-top: 14px;
+  font-size: var(--phd-fs-head);
+  line-height: 1.05;
   letter-spacing: -0.035em;
 }
 
-.phd-title-lead {
+.phd-title-lead,
+.phd-title-accent {
   display: block;
-  font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+  font-size: min(1.45em, 9vw);
   font-weight: 800;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.phd-title-lead {
   color: var(--phd-ink);
 }
 
 .phd-title-accent {
-  display: block;
-  margin-top: 4px;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-size: clamp(2.6rem, 6vw, 5rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--phd-teal);
+  color: var(--phd-accent);
 }
 
 .phd .phd-sub {
-  max-width: 640px;
-  margin: 20px auto 0;
-  font-size: clamp(1rem, 1.35vw, 1.12rem);
+  max-width: 600px;
+  margin: 12px auto 0;
+  font-size: var(--phd-fs-body);
   font-weight: 500;
-  line-height: 1.65;
+  line-height: 1.55;
   color: #1e293b;
+  text-wrap: balance;
 }
 
 .phd .phd-sub--small {
-  margin-top: 10px;
-  font-size: clamp(0.95rem, 1.2vw, 1.04rem);
-  color: var(--phd-muted);
+  margin-top: 6px;
 }
 
 .phd-sub--small b {
-  color: var(--phd-blue);
+  color: var(--phd-accent);
 }
 
 .phd-ctas {
@@ -431,7 +429,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 14px;
-  margin-top: clamp(24px, 4vh, 40px);
+  margin-top: 20px;
 }
 
 .phd .phd-btn {
@@ -494,74 +492,35 @@
   position: absolute;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  width: 240px;
-  padding: 18px 18px 18px 20px;
+  gap: 4px;
+  width: 236px;
+  padding: 18px;
   text-align: left;
-  border-radius: 20px;
-  overflow: hidden;
-  /* frosted glass over the city */
-  background: linear-gradient(150deg, rgba(255, 255, 255, 0.94), rgba(240, 248, 255, 0.84));
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow:
-    0 24px 48px -24px rgba(11, 59, 96, 0.5),
-    0 2px 6px rgba(11, 59, 96, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.35);
   pointer-events: auto;
   opacity: 0;
-  transform: translateY(16px) scale(0.96);
-  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
   transition-delay: calc(0.35s + var(--i) * 0.12s), calc(0.35s + var(--i) * 0.12s), 0s;
-}
-
-/* teal -> blue accent strip on the left edge */
-.phd-area::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 14px;
-  bottom: 14px;
-  width: 4px;
-  border-radius: 0 4px 4px 0;
-  background: linear-gradient(180deg, var(--phd-teal), var(--phd-blue));
-}
-
-/* soft glow in the corner */
-.phd-area::after {
-  content: "";
-  position: absolute;
-  right: -40px;
-  top: -40px;
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(15, 185, 149, 0.16), transparent 70%);
-  pointer-events: none;
 }
 
 .phd-scene--final.is-active .phd-area {
   opacity: 1;
   transform: none;
-  /* gentle, never-ending float; each card on its own rhythm (uses `translate`, so it
-     does not fight the entrance `transform` above) */
-  animation: phdFloat calc(5.5s + var(--i) * 0.9s) ease-in-out calc(1.2s + var(--i) * 0.45s) infinite;
+  /* gentle vertical float only; uses `translate`, so it does not fight the entrance `transform` */
+  animation: phdFloat calc(6s + var(--i) * 0.8s) ease-in-out calc(1.2s + var(--i) * 0.45s) infinite;
 }
 
 .phd-scene--final.is-active .phd-area:hover {
-  animation-play-state: paused;
-  box-shadow:
-    0 30px 56px -22px rgba(11, 59, 96, 0.6),
-    0 2px 6px rgba(11, 59, 96, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border-color: #cbd5e1;
 }
 
 @keyframes phdFloat {
-  0%, 100% { translate: 0 0; rotate: 0deg; }
-  25% { translate: 0 -10px; rotate: -0.6deg; }
-  50% { translate: 0 -4px; rotate: 0deg; }
-  75% { translate: 0 -12px; rotate: 0.6deg; }
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -574,39 +533,14 @@
 .phd-area--3 { bottom: 12%; right: 6%; }
 
 .phd-area-ico {
-  position: relative;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   margin-bottom: 8px;
-  border-radius: 13px;
-  color: #ffffff;
-  background: linear-gradient(135deg, var(--phd-teal), var(--phd-blue));
-  box-shadow: 0 10px 20px -10px rgba(15, 98, 160, 0.7);
-}
-
-/* slow pulse ring around the icon */
-.phd-area-ico::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 16px;
-  border: 2px solid rgba(15, 185, 149, 0.35);
-  opacity: 0;
-}
-
-.phd-scene--final.is-active .phd-area-ico::after {
-  animation: phdIcoPulse 3.2s ease-out calc(1.5s + var(--i) * 0.6s) infinite;
-}
-
-@keyframes phdIcoPulse {
-  0% { transform: scale(0.9); opacity: 0.9; }
-  70%, 100% { transform: scale(1.25); opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .phd-scene--final.is-active .phd-area-ico::after { animation: none; }
+  border-radius: 10px;
+  color: var(--phd-accent);
+  background: var(--phd-accent-tint);
 }
 
 .phd-area-ico svg {
@@ -615,17 +549,15 @@
 }
 
 .phd-area b {
-  position: relative;
   font-size: 1rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  line-height: 1.3;
   color: var(--phd-ink);
 }
 
 .phd-area span:last-child {
-  position: relative;
-  font-size: 0.82rem;
-  line-height: 1.55;
+  font-size: 0.85rem;
+  line-height: 1.5;
   color: #475569;
 }
 
@@ -654,7 +586,7 @@
 
 .phd-progress li.is-on i {
   height: 22px;
-  background: var(--phd-teal);
+  background: var(--phd-accent);
 }
 
 /* Down arrow: shown on the final scene */
@@ -701,6 +633,12 @@
   .phd-areas {
     display: none;
   }
+  /* tablets / small laptops: the helix sits faintly behind the centred intro copy */
+  .phd-hero[data-active="0"] .phd-helix {
+    right: 50%;
+    transform: translateX(50%);
+    opacity: 0.18;
+  }
 }
 
 @media (max-width: 767px) {
@@ -715,8 +653,21 @@
     transform: translateX(50%);
     opacity: 0.12;
   }
-  .phd-kicker {
+  .phd-kicker,
+  .phd-cap-kicker,
+  .phd-badge {
     font-size: 0.66rem;
+    padding: 6px 14px;
+  }
+  /* the long intro kicker wraps on phones: tighter tracking, softer corners, even lines */
+  .phd-kicker {
+    letter-spacing: 0.06em;
+    border-radius: 16px;
+    text-wrap: balance;
+  }
+  .phd-scene--intro::before,
+  .phd-scene--route::before {
+    background: var(--phd-mist-phone);
   }
   .phd-route {
     grid-template-columns: 1fr;
@@ -739,7 +690,7 @@
     width: 52px;
     height: 52px;
     margin: 0;
-    border-radius: 15px;
+    border-radius: 12px;
   }
   .phd-route-ico svg {
     width: 22px;
@@ -750,7 +701,6 @@
   }
   .phd .phd-route-step p {
     margin: 4px 0 0;
-    font-size: 0.9rem;
   }
   .phd-progress {
     right: 10px;
@@ -801,7 +751,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .phd-kicker-dot::after,
   .phd-mouse i,
   .phd .phd-down {
     animation: none;
@@ -838,7 +787,7 @@
   z-index: 2;
   left: 50%;
   top: calc(var(--phd-header) + 12vh);
-  width: min(780px, 90vw);
+  width: min(1000px, 94vw);
   text-align: center;
   opacity: 0;
   visibility: hidden;
@@ -854,71 +803,65 @@
   transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* white mist behind each caption */
+/* light mist behind each caption: full width, no box */
 .phd-cap::before {
   content: "";
   position: absolute;
   z-index: -1;
   left: 50%;
   top: 50%;
-  width: 130%;
+  width: 100vw;
   height: 170%;
   transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.45) 45%, transparent 70%);
+  background: var(--phd-mist);
 }
 
-.phd-cap-kicker {
-  display: inline-block;
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--phd-blue);
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid #dbe7f2;
+/* "• Medicine • Pharmacy • Nursing" */
+.phd-cap-kicker--list span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.phd-cap-kicker--list span + span {
+  margin-left: 14px;
+}
+
+.phd-cap-kicker--list span::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--phd-accent);
 }
 
 .phd .phd-cap-title {
-  margin-top: 16px;
-  font-size: clamp(2.2rem, 5.2vw, 4.4rem);
-  font-weight: 800;
-  line-height: 1.05;
+  margin-top: 14px;
+  font-size: var(--phd-fs-head);
+  font-weight: 700;
+  line-height: 1.1;
   letter-spacing: -0.035em;
   color: var(--phd-ink);
-  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.8);
 }
 
 .phd .phd-cap-text {
-  max-width: 560px;
-  margin: 14px auto 0;
-  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  max-width: 600px;
+  margin: 12px auto 0;
+  font-size: var(--phd-fs-body);
   font-weight: 500;
-  line-height: 1.6;
-  color: #1e293b;
-  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.9);
-}
-
-/* ---- caption polish: accent words, readable sub-line, highlight chips ---- */
-.phd .phd-cap-accent {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  background: linear-gradient(100deg, var(--phd-teal) 10%, #0e7490 55%, var(--phd-blue) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-shadow: none;
-  /* a little room so the italic tail is not clipped */
-  padding: 0 0.08em 0.06em 0;
-}
-
-.phd .phd-cap-text {
+  line-height: 1.55;
   color: #0f172a;
-  font-weight: 500;
+  text-wrap: balance;
+}
+
+/* accent line: the key words, on their own line */
+.phd .phd-cap-accent {
+  display: block;
+  font-size: min(1.45em, 9vw);
+  font-weight: 800;
+  line-height: 1.05;
+  white-space: nowrap;
+  color: var(--phd-accent);
 }
 
 .phd-chips {
@@ -950,8 +893,8 @@
   border: 1px solid rgba(255, 255, 255, 0.95);
   box-shadow: 0 12px 26px -16px rgba(11, 59, 96, 0.55);
   opacity: 0;
-  transform: translateY(12px) scale(0.94);
-  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: calc(0.25s + var(--c, 0) * 0.12s);
 }
 
@@ -960,8 +903,8 @@
   height: 26px;
   padding: 6px;
   border-radius: 50%;
-  color: #ffffff;
-  background: linear-gradient(135deg, var(--phd-teal), var(--phd-blue));
+  color: var(--phd-accent);
+  background: var(--phd-accent-tint);
   flex: none;
 }
 
@@ -973,48 +916,12 @@
   transform: none;
 }
 
-/* intro (fold 4): text sits straight on the city; a soft light fade from the left
-   (no box) keeps it readable while the right side of the picture stays clear */
-.phd-scene--intro::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  /* full screen width (the scene itself is a centred, max-width column) */
-  left: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(238, 246, 253, 0.88) 0%, rgba(238, 246, 253, 0.7) 30%, rgba(238, 246, 253, 0.25) 52%, rgba(238, 246, 253, 0) 66%);
-}
-
+/* intro (fold 4): centred block on the city */
 .phd-intro-panel {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  max-width: 640px;
-}
-
-.phd .phd-intro-panel .phd-intro-title {
-  margin-top: 20px;
-  font-size: clamp(2.4rem, 4.3vw, 4rem);
-  line-height: 1.04;
-}
-
-.phd .phd-intro-panel .phd-intro-sub {
-  max-width: 500px;
-  margin-top: 18px;
-  font-size: clamp(1rem, 1.3vw, 1.12rem);
-  font-weight: 500;
-  line-height: 1.65;
-  color: #1e293b;
-  text-shadow: 0 0 2px rgba(255, 255, 255, 0.9), 0 1px 12px rgba(255, 255, 255, 0.9);
-}
-
-.phd-intro-panel .phd-chips {
-  margin-top: 22px;
+  align-items: center;
+  max-width: 680px;
 }
 
 .phd-intro-panel + .phd-scroll-hint {
@@ -1025,51 +932,31 @@
   .phd-chips { gap: 7px; margin-top: 16px; }
   .phd-chips li { padding: 6px 12px 6px 7px; font-size: 0.78rem; gap: 6px; }
   .phd-chips svg { width: 22px; height: 22px; padding: 5px; }
-  /* phones: the text covers the full width, so the fade covers it too */
-  .phd-scene--intro::before {
-    background: linear-gradient(180deg, rgba(238, 246, 253, 0.25) 0%, rgba(238, 246, 253, 0.78) 30%, rgba(238, 246, 253, 0.78) 72%, rgba(238, 246, 253, 0.2) 100%);
-  }
-  .phd .phd-intro-panel .phd-intro-title { margin-top: 14px; font-size: 2.2rem; }
-  .phd .phd-intro-panel .phd-intro-sub { margin-top: 12px; font-size: 0.95rem; }
-  .phd-intro-panel .phd-chips { margin-top: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .phd-chips li { transition: none; }
 }
 
-/* long caption headline (e.g. the MPhil/PhD one): smaller so it fits in 2-3 lines */
-.phd .phd-cap--long .phd-cap-title {
-  max-width: 860px;
-  margin-left: auto;
-  margin-right: auto;
-  font-size: clamp(1.9rem, 3.9vw, 3.3rem);
-  line-height: 1.1;
-}
-
-.phd-cap--long {
-  width: min(900px, 92vw);
-}
-
 /* first caption: one-line promise under the headline */
 .phd .phd-cap-lead {
   max-width: 760px;
-  margin: 16px auto 0;
-  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  margin: 12px auto 0;
+  font-size: var(--phd-fs-lead);
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: -0.01em;
   color: var(--phd-ink);
-  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.9);
+  text-wrap: balance;
 }
 
 .phd .phd-cap-lead + .phd-cap-text {
-  margin-top: 10px;
+  margin-top: 6px;
 }
 
 /* caption button (captions themselves ignore clicks so the scroll stays smooth) */
 .phd .phd-cap-cta {
-  margin-top: 24px;
+  margin-top: 20px;
   pointer-events: auto;
 }
 
@@ -1104,21 +991,6 @@
   pointer-events: none;
 }
 
-/* story text over the city: a soft white halo keeps every line readable on busy buildings */
-.phd .phd-route-step p,
-.phd .phd-sub {
-  color: #1e293b;
-  text-shadow: 0 0 2px rgba(255, 255, 255, 0.95), 0 1px 14px rgba(255, 255, 255, 0.95), 0 0 28px rgba(238, 246, 253, 0.9);
-}
-
-.phd .phd-intro-title,
-.phd .phd-route-title,
-.phd .phd-route-step h3,
-.phd .phd-route-no,
-.phd .phd-title {
-  text-shadow: 0 0 3px rgba(255, 255, 255, 0.9), 0 2px 22px rgba(255, 255, 255, 0.9);
-}
-
 .phd-helix { z-index: 4; }
 .phd-scene { z-index: 5; }
 .phd-progress,
@@ -1151,7 +1023,7 @@
   display: block;
   height: 100%;
   width: calc(var(--fp, 0) * 100%);
-  background: var(--phd-teal);
+  background: var(--phd-accent);
 }
 
 .phd .phd-skip {
@@ -1210,13 +1082,6 @@
   }
   .phd-cap {
     top: calc(var(--phd-header) + 8vh);
-  }
-  .phd-cap-kicker {
-    font-size: 0.66rem;
-  }
-  .phd .phd-cap-lead {
-    margin-top: 12px;
-    font-size: 1.02rem;
   }
   .phd .phd-cap-cta {
     margin-top: 18px;
